@@ -1,0 +1,230 @@
+/* ==========================================================================
+   CONFIGURACIÓN GENERAL Y VARIABLES DE COLOR
+   ========================================================================== */
+:root {
+    --primary-blue: #00a896;    /* Turquesa del Caribe */
+    --secondary-green: #028090; /* Azul oceánico profundo */
+    --accent-coral: #f26419;    /* Coral/Atardecer centroamericano */
+    --warm-yellow: #f6bd60;     /* Sol y calidez */
+    --jungle-green: #06d6a0;    /* Naturaleza y biodiversidad */
+    --light-bg: #f8f9fa;        /* Fondo claro y limpio */
+    --dark-text: #2b2d42;       /* Texto principal */
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   HEADER / NAVEGACIÓN
+   ========================================================================== */
+header {
+    background: linear-gradient(135deg, var(--secondary-green), var(--primary-blue));
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+header h1 span {
+    color: var(--warm-yellow);
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--warm-yellow);
+}
+
+/* ==========================================================================
+   HERO SECTION (Bienvenida)
+   ========================================================================== */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 1rem;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Botón llamativo */
+.btn-cta {
+    background-color: var(--accent-coral);
+    color: var(--white);
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, background-color 0.3s;
+    box-shadow: 0 4px 15px rgba(242, 100, 25, 0.4);
+}
+
+.btn-cta:hover {
+    background-color: #d9530f;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   SECCIÓN DE DESTINOS (Tarjetas/Cards)
+   ========================================================================== */
+.main-content {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: var(--secondary-green);
+    position: relative;
+}
+
+/* Línea decorativa debajo del título */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--warm-yellow);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.grid-destinos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Colores en los bordes superiores de las tarjetas para dar dinamismo */
+.card:nth-child(1) .card-img { background-image: url('https://images.unsplash.com/photo-1518638150340-f706e86654de?auto=format&fit=crop&w=500&q=80'); }
+.card:nth-child(2) .card-img { background-image: url('https://images.unsplash.com/photo-1568556486596-9e8ad965c80b?auto=format&fit=crop&w=500&q=80'); }
+.card:nth-child(3) .card-img { background-image: url('https://images.unsplash.com/photo-1572025442646-866d16c84a54?auto=format&fit=crop&w=500&q=80'); }
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-tag {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+}
+
+/* Etiquetas de diferentes colores */
+.tag-volcan { background-color: var(--accent-coral); }
+.tag-playa { background-color: var(--primary-blue); }
+.tag-cultura { background-color: var(--jungle-green); }
+
+.card-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: var(--dark-text);
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.card-link {
+    color: var(--secondary-green);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   FOOTER (Pie de página)
+   ========================================================================== */
+footer {
+    background-color: var(--dark-text);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 4rem;
+    border-top: 5px solid var(--warm-yellow);
+}
+
+footer p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
